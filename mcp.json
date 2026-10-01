@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "hydrafetch": {
+      "url": "https://api.hydrafetch.com/mcp"
+    }
+  }
+}
