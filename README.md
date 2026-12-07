@@ -144,6 +144,14 @@ claude mcp add --transport http --scope user hydrafetch https://api.hydrafetch.c
 
 Use `--scope project` in place of `--scope user` to share the server with one repo through its `.mcp.json`.
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/Hydrafetch/mcp
+```
+
+This installs the server and the Hydrafetch skills. Gemini CLI opens a browser to sign you in the first time a tool runs. To use an API key instead, add the server to `~/.gemini/settings.json` with `"httpUrl": "https://api.hydrafetch.com/mcp"` and `"headers": { "Authorization": "Bearer YOUR_HYDRAFETCH_API_KEY" }`.
+
 ### Rakazo
 
 1. Open **Integrations**, click **+**, then **From GitHub**.
