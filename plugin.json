@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "hydrafetch",
+  "version": "1.0.0",
+  "description": "Clean web data for developers and agents. Read any page as clean markdown, search the web and the news, map and crawl sites, extract fields as JSON, find jobs, companies and investors, watch pages for changes, and get a company's brand, logo and design system.",
+  "author": {
+    "name": "Hydrafetch",
+    "url": "https://hydrafetch.com"
+  },
+  "homepage": "https://hydrafetch.com",
+  "repository": "https://github.com/Hydrafetch/mcp",
+  "license": "MIT",
+  "keywords": [
+    "hydrafetch",
+    "web scraping",
+    "web search",
+    "markdown",
+    "structured data",
+    "company data",
+    "brand",
+    "mcp"
+  ]
+}

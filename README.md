@@ -40,7 +40,7 @@ Developer mode is available on the web for Plus, Pro, Business, Enterprise and E
 
 ### Cursor
 
-Install Hydrafetch from the Cursor Marketplace in **Customize**, or add it to `~/.cursor/mcp.json` to use it in every project (or `.cursor/mcp.json` to keep it to one repo):
+Add it to `~/.cursor/mcp.json` to use it in every project (or `.cursor/mcp.json` to keep it to one repo):
 
 ```json
 {
@@ -144,6 +144,23 @@ claude mcp add --transport http --scope user hydrafetch https://api.hydrafetch.c
 
 Use `--scope project` in place of `--scope user` to share the server with one repo through its `.mcp.json`.
 
+### Rakazo
+
+1. Open **Integrations**, click **+**, then **From GitHub**.
+2. Paste `https://github.com/Hydrafetch/mcp`, click **Preview**, then **Connect**.
+3. Click **Add skills** to bring in the Hydrafetch skills, then sign in to Hydrafetch.
+4. Choose **Use in this bot**.
+
+To use an API key instead of signing in, open **Integrations**, **+**, **Manage MCP servers**, edit Hydrafetch, expand **Advanced** and paste the key under **Access token**.
+
+### Grok
+
+On grok.com, open [grok.com/connectors](https://grok.com/connectors), click **New Connector**, choose **Custom**, paste `https://api.hydrafetch.com/mcp` and sign in. In Grok Bot, ask it to add `https://api.hydrafetch.com/mcp` as a custom server and click **Authorize** on the card it shows. In Grok Build, install the plugin from [Hydrafetch/grok-plugin](https://github.com/Hydrafetch/grok-plugin):
+
+```bash
+grok plugin install Hydrafetch/grok-plugin --trust
+```
+
 ### Any other client
 
 Point it at `https://api.hydrafetch.com/mcp` over Streamable HTTP. If it supports OAuth with dynamic client registration, it will find everything it needs from that URL. If it doesn't, send `Authorization: Bearer <your API key>` on every request.
@@ -165,8 +182,32 @@ Point it at `https://api.hydrafetch.com/mcp` over Streamable HTTP. If it support
 | `styleguide` | Reads a site's design system: colours by role with contrast ratios, type scale, corner radius and button styles. | 10 credits |
 | `screenshot` | Renders a page in a real browser and returns a PNG of it. | 5 credits |
 | `images` | Collects a page's images with their metadata, without rendering the page. | 1 credit |
+| `news` | Finds recent news about a company or topic, with dates, and can read each article. | 1 credit, plus 1 per article read; free when nothing is found |
+| `jobs_search` | Finds open jobs by role, skill or location across companies. | 1 credit per 10 jobs; free when none match |
+| `company_hiring_changes` | Lists the jobs a company opened or closed since a date. | 1 credit per company with jobs |
+| `company` | Returns one company's record: industry, size, headquarters, founding year. | 5 credits; free when not found |
+| `company_search` | Finds companies by industry, country, size or founding year. | 1 credit per company returned |
+| `company_resolve` | Turns a company name into the companies it most likely is. | 1 credit when it returns a candidate |
+| `investor_search` | Finds investors by type, the stages they back, country or how recently they invested. | 1 credit per investor returned |
+| `investor` | Reads one investor and the companies it backed. | 1 credit, plus 1 per 10 portfolio companies |
+| `monitor_create` | Watches pages, a site or a search on a schedule and records what changed. | 1 credit per page read or check, plus 1 per change checked against a goal |
+| `monitor_changes` | Reads what a monitor found since you last looked. | Free |
 
-Every tool except `crawl` and `batch` only reads, and is marked read-only so clients can run it without asking each time. `crawl` and `batch` start a job that spends credits, so most clients will ask before running them. The full input schema for every tool is published at [api.hydrafetch.com/mcp/tools](https://api.hydrafetch.com/mcp/tools), no key needed.
+Monitors also have `monitor_list`, `monitor_update`, `monitor_run` and `monitor_delete`, and `job_status` follows any background job. The read tools are marked read-only so clients can run them without asking each time. `crawl`, `batch` and the monitor tools that create, change or run a monitor start work that spends credits, so most clients will ask before running them. The full input schema for every tool is published at [api.hydrafetch.com/mcp/tools](https://api.hydrafetch.com/mcp/tools), no key needed.
+
+## Skills
+
+The `skills/` folder holds the same skills published at [hydrafetch.com/.well-known/agent-skills/index.json](https://hydrafetch.com/.well-known/agent-skills/index.json). They teach an agent which tool answers which question and what it costs. Clients that read plugins, such as Rakazo, offer to add them when you connect.
+
+| Skill | For |
+| --- | --- |
+| `hydrafetch` | The entry point: which operation answers which question, and what each costs |
+| `scrape-for-context` | One page as clean markdown for a model to read |
+| `show-a-company-logo` | A real logo from a domain, for a browser or a server |
+| `research-a-company` | A company profile from its domain |
+| `extract-structured-data` | The same fields out of many pages, by schema |
+| `build-a-dataset` | Many pages at volume, as a table |
+| `where-to-use-hydrafetch` | Where Hydrafetch fits in an existing codebase, and where it does not |
 
 ## Example prompts
 

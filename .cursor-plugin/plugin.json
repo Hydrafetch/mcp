@@ -1,6 +1,9 @@
 {
   "name": "hydrafetch",
-  "description": "Clean web data for developers and agents. Read any page as clean markdown, search the web, map and crawl sites, extract fields as JSON, and get a company's brand, logo and design system.",
+  "description": "Clean web data for developers and agents. Read any page as clean markdown, search the web and the news, map and crawl sites, extract fields as JSON, find jobs, companies and investors, watch pages for changes, and get a company's brand, logo and design system.",
   "version": "1.0.0",
-  "author": { "name": "Hydrafetch", "url": "https://hydrafetch.com" }
+  "author": {
+    "name": "Hydrafetch",
+    "url": "https://hydrafetch.com"
+  }
 }
